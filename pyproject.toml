@@ -1,0 +1,60 @@
+[project]
+name = "axis-protocol-sdk"
+version = "0.1.0"
+description = "Reference Python SDK for the AXIS protocol. Agent identity, signing, and registry operations. Sync and async clients."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Josh Ashcroft", email = "josh.ashcroft@gmail.com" },
+]
+keywords = ["axis", "axis-protocol", "agent-identity", "did", "ed25519", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.27",
+    "cryptography>=42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/MachinesOfDesire/axis-protocol-sdk-python"
+Repository = "https://github.com/MachinesOfDesire/axis-protocol-sdk-python"
+Issues = "https://github.com/MachinesOfDesire/axis-protocol-sdk-python/issues"
+Protocol = "https://github.com/MachinesOfDesire/axis-protocol"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/axis_protocol_sdk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+ignore = ["E501"]  # handled by formatter
